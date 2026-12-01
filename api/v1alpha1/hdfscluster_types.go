@@ -436,7 +436,3 @@ func (c *HdfsCluster) VectorAggregatorConfigMapName() string {
 // Ensure HdfsCluster satisfies the complete v0.13 GenericReconciler constraint, including the
 // concrete generated DeepCopy() *HdfsCluster method.
 var _ common.ClusterResource[*HdfsCluster] = &HdfsCluster{}
-
-func init() {
-	SchemeBuilder.Register(&HdfsCluster{}, &HdfsClusterList{})
-}
