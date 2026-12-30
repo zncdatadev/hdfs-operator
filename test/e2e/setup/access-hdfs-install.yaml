@@ -8,7 +8,7 @@ spec:
   restartPolicy: Never
   containers:
   - name: access-hdfs
-    image: (join('', ['quay.io/zncdatadev/hadoop:', ($values.product_version), '-kubedoop', ($values.kubedoop_version)]))
+    image: quay.io/zncdatadev/hadoop:3.3.6-kubedoop0.0.0-dev
     env:
     - name: KRB5_CONFIG
       value: /kubedoop/kerberos/krb5.conf
