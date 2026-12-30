@@ -267,7 +267,10 @@ jobs:
           go-version-file: go.mod
 
       - name: Build image
-        run: make docker-build
+        run: |
+          make docker-build
+          docker run --rm "quay.io/zncdatadev/hdfs-operator:$VERSION" --version 2>&1 |
+            jq -e --arg version "$VERSION" '.AppVersion == $version and .GitCommit != "N/A" and .BuildTime != "N/A"'
 
       - name: Load images to cluster
         run: kind load docker-image --name chart-testing quay.io/zncdatadev/hdfs-operator:$VERSION

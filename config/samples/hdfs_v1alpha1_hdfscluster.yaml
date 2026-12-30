@@ -9,7 +9,7 @@ metadata:
 spec:
   image:
     productVersion: "3.4.1"
-    kubedoopVersion: "0.0.0-dev"
+    # Omit kubedoopVersion to follow the operator build.
   clusterConfig:
     # A ConfigMap that publishes the ZooKeeper connection string under the "ZOOKEEPER" key
     # (required for HDFS HA and the JournalNode quorum).

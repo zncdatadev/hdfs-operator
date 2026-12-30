@@ -131,7 +131,7 @@ func defaultImage() string {
 		constants.DefaultImageRepo,
 		constants.ProductName,
 		constants.DefaultProductVersion,
-		constants.DefaultKubedoopVersion,
+		constants.ImageDefaults().KubedoopVersion,
 	)
 }
 

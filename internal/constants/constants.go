@@ -20,6 +20,8 @@ limitations under the License.
 package constants
 
 import (
+	"github.com/zncdatadev/hdfs-operator/internal/util/version"
+
 	commonsv1alpha1 "github.com/zncdatadev/operator-go/pkg/apis/commons/v1alpha1"
 	"github.com/zncdatadev/operator-go/pkg/constant"
 )
@@ -28,10 +30,9 @@ import (
 // commonsv1alpha1.ImageSpec; these supply the product defaults used to build the
 // operator's fallback image reference ({Repo}/{ProductName}:{ProductVersion}-kubedoop{KubedoopVersion}).
 const (
-	ProductName            = "hadoop"
-	DefaultImageRepo       = "quay.io/zncdatadev"
-	DefaultProductVersion  = "3.4.1"
-	DefaultKubedoopVersion = "0.0.0-dev"
+	ProductName           = "hadoop"
+	DefaultImageRepo      = "quay.io/zncdatadev"
+	DefaultProductVersion = "3.4.1"
 )
 
 // ImageDefaults is the ImageSpec the handler folds under spec.image every reconcile, and the
@@ -41,7 +42,7 @@ func ImageDefaults() commonsv1alpha1.ImageSpec {
 	return commonsv1alpha1.ImageSpec{
 		Repo:            DefaultImageRepo,
 		ProductVersion:  DefaultProductVersion,
-		KubedoopVersion: DefaultKubedoopVersion,
+		KubedoopVersion: version.BuildVersion,
 	}
 }
 

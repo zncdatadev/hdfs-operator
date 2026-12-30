@@ -10,6 +10,12 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: hdfscluster-sample-namenode-default
+spec:
+  template:
+    spec:
+      containers:
+        - name: namenode
+          image: (join('', ['quay.io/zncdatadev/hadoop:', ($values.product_version), '-kubedoop', ($values.kubedoop_version)]))
 status:
   availableReplicas: 2
   replicas: 2
