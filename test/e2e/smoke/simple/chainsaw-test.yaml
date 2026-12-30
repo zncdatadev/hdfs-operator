@@ -20,6 +20,24 @@ spec:
     - assert:
         timeout: 460s
         file: hdfs-assert.yaml
+    - script:
+        env:
+          - name: NAMESPACE
+            value: ($namespace)
+          - name: PRODUCT_VERSION
+            value: ($values.product_version)
+        content: |
+          set -eu
+          operator=$(kubectl get deployments -A -l app.kubernetes.io/name=hdfs-operator \
+            -o jsonpath='{.items[*].spec.template.spec.containers[0].image}')
+          case "$operator" in
+            ""|*" "*) echo "Expected one HDFS operator, got $operator" >&2; exit 1 ;;
+          esac
+          expected="quay.io/zncdatadev/hadoop:${PRODUCT_VERSION}-kubedoop${operator##*:}"
+          actual=$(kubectl -n "$NAMESPACE" get sts hdfscluster-sample-namenode-default \
+            -o jsonpath='{.spec.template.spec.containers[?(@.name=="namenode")].image}')
+          echo "Expected $expected, got $actual"
+          test "$actual" = "$expected"
     cleanup:
     - sleep:
         duration: 10s
